@@ -1,6 +1,5 @@
 param(
-    [Parameter(Mandatory = $true)]
-    [string]$ArchivePath,
+    [string]$ArchivePath = (Join-Path $PSScriptRoot '..\dist\latest.zip'),
 
     [string]$RepositoryPath = (Join-Path $PSScriptRoot '..\repo.json')
 )
@@ -12,7 +11,7 @@ $repository = @(Get-Content -LiteralPath $resolvedRepository -Raw | ConvertFrom-
 if ($repository.Count -ne 1) { throw "Expected exactly one repository entry, found $($repository.Count)." }
 
 $entry = $repository[0]
-$expectedDownloadUrl = 'https://github.com/kittenhaswares-ui/PersonalCombatLog/releases/download/v0.1.0.0/PersonalCombatLog-0.1.0.0.zip'
+$expectedDownloadUrl = 'https://raw.githubusercontent.com/kittenhaswares-ui/PersonalCombatLog/main/dist/latest.zip'
 
 if ($entry.InternalName -ne 'PersonalCombatLog.Plugin') { throw 'Unexpected InternalName in repo.json.' }
 if ($entry.AssemblyVersion -ne '0.1.0.0') { throw 'Unexpected AssemblyVersion in repo.json.' }
@@ -30,5 +29,11 @@ if (-not [long]::TryParse([string]$entry.LastUpdate, [ref]$lastUpdate) -or $last
     throw 'LastUpdate must be a positive Unix timestamp encoded as a string.'
 }
 
-& (Join-Path $PSScriptRoot 'Verify-Release.ps1') -ArchivePath $ArchivePath
+$resolvedArchive = (Resolve-Path -LiteralPath $ArchivePath).Path
+$hashPath = Join-Path (Split-Path -Parent $resolvedRepository) 'dist\latest.zip.sha256'
+$expectedHash = (Get-Content -LiteralPath $hashPath -Raw).Trim().ToLowerInvariant()
+$actualHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $resolvedArchive).Hash.ToLowerInvariant()
+if ($actualHash -ne $expectedHash) { throw "dist/latest.zip SHA-256 mismatch: expected $expectedHash, got $actualHash." }
+
+& (Join-Path $PSScriptRoot 'Verify-Release.ps1') -ArchivePath $resolvedArchive
 Write-Host "Verified $resolvedRepository"

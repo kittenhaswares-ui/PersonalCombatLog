@@ -2,7 +2,9 @@
 **/obj/
 .vs/
 .idea/
-dist/
+dist/*
+!dist/latest.zip
+!dist/latest.zip.sha256
 *.user
 *.suo
 *.nupkg
