@@ -35,7 +35,6 @@ internal unsafe sealed class CombatCaptureService : IDisposable
     private const int MaximumQueuedInputs = 8_192;
     private const int MaximumInputsPerFrame = 4_096;
     private const double MaximumProcessingMillisecondsPerFrame = 3d;
-    private const int PveConfirmationFrames = 2;
 
     private readonly IGameInteropProvider interop;
     private readonly IFramework framework;
@@ -52,7 +51,6 @@ internal unsafe sealed class CombatCaptureService : IDisposable
     private long droppedRawInputs;
     private int queuedInputCount;
     private int captureBlocked = 1;
-    private int confirmedPveFrames;
     private bool frameworkSubscribed;
     private bool disposed;
 
@@ -80,7 +78,7 @@ internal unsafe sealed class CombatCaptureService : IDisposable
     public long IgnoredAmbiguousOutgoingTicks { get; private set; }
     public long DroppedRawInputs => Interlocked.Read(ref droppedRawInputs);
     public int QueueDepth => Math.Max(0, Volatile.Read(ref queuedInputCount));
-    public bool PvPBlocked { get; private set; }
+    public bool IsPvPActive { get; private set; }
 
     public void Start()
     {
@@ -100,6 +98,7 @@ internal unsafe sealed class CombatCaptureService : IDisposable
             framework.Update += OnFrameworkUpdate;
             frameworkSubscribed = true;
             IsRunning = true;
+            Volatile.Write(ref captureBlocked, 0);
             LastError = string.Empty;
             log.Information("Personal Combat Log capture hooks enabled.");
         }
@@ -297,23 +296,7 @@ internal unsafe sealed class CombatCaptureService : IDisposable
     {
         _ = frameworkInstance;
         if (disposed) return;
-        var isPvP = clientState.IsPvP;
-        PvPBlocked = isPvP;
-        if (isPvP)
-        {
-            confirmedPveFrames = 0;
-            Volatile.Write(ref captureBlocked, 1);
-            DrainPendingInputs();
-            return;
-        }
-
-        if (Volatile.Read(ref captureBlocked) != 0)
-        {
-            DrainPendingInputs();
-            confirmedPveFrames++;
-            if (confirmedPveFrames < PveConfirmationFrames) return;
-            Volatile.Write(ref captureBlocked, 0);
-        }
+        IsPvPActive = clientState.IsPvP;
 
         var processed = 0;
         var processingStartedAt = Stopwatch.GetTimestamp();
@@ -461,6 +444,7 @@ internal unsafe sealed class CombatCaptureService : IDisposable
 
         actionEffectHook?.Dispose();
         actorControlHook?.Dispose();
+        IsPvPActive = false;
         IsRunning = false;
     }
 

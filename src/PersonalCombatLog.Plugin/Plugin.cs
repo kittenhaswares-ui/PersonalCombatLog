@@ -101,6 +101,7 @@ public sealed class Plugin : IDalamudPlugin
                 case "status":
                     chatGui.Print(
                         $"[Personal Combat Log] Erfassung={(capture.IsRunning ? "aktiv" : "gestoppt")}; " +
+                        $"Modus={(capture.IsPvPActive ? "PvP" : "PvE")}; " +
                         $"Zeilen={store.Count}; persönliche Ereignisse={capture.CapturedEvents}; " +
                         $"unklare ausgehende Ticks verworfen={capture.IgnoredAmbiguousOutgoingTicks}; " +
                         $"Queue={capture.QueueDepth}, Queue-Drops={capture.DroppedRawInputs}; " +

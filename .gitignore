@@ -5,6 +5,7 @@
 dist/*
 !dist/latest.zip
 !dist/latest.zip.sha256
+!dist/PersonalCombatLog-*.zip
 *.user
 *.suo
 *.nupkg

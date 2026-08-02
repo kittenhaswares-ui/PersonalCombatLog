@@ -30,5 +30,6 @@ Die Erfassung ist bewusst als Best-effort-Kontext bezeichnet: Statusauflösung p
 - Queue-Überlauf verwirft neue Rohereignisse und erhöht einen sichtbaren Diagnosezähler; er blockiert nie das Spiel.
 - Alle Hooks und Framework-Callbacks werden beim Entladen entfernt.
 - Fehler im Parser werden begrenzt protokolliert, damit ein wiederholter Fehler das Log nicht flutet.
-- Beim PvP-Eintritt wird die Aufnahme vor der Queue gesperrt und die Queue geleert. Nach dem PvP-Ausgang bleibt sie für zwei bestätigte PvE-Framework-Frames gesperrt, damit kein verspätetes PvP-Ereignis in den Store wechseln kann.
+- PvE und PvP durchlaufen denselben persönlichen Filter und dieselbe begrenzte Queue. Der PvP-Zustand ändert nur die sichtbare Modus-Anzeige; er sperrt, leert oder erweitert die Erfassung nicht.
+- Der Hook-Guard blockiert weiterhin ausschließlich vor vollständig erfolgreichem Start sowie während Entladen/Dispose. Dadurch gelangen weder halbinitialisierte noch verspätete Ereignisse nach dem Entladen in den Store.
 - Keine Kampfverlaufsdatei und keine Netzwerk-, Aktions-, Ziel-, Cooldown- oder Animations-Lock-Schreibzugriffe. Nur die normalen Dalamud-Plugin-Einstellungen werden gespeichert.

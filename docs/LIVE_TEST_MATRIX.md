@@ -1,4 +1,4 @@
-# Live-Testmatrix für 0.1.0.0
+# Live-Testmatrix für 0.1.1.0
 
 Build und Core-Tests beweisen die interne Logik, nicht die Bedeutung jedes nativen Felds nach einem FFXIV-Patch. Vor dem Wort „live bestätigt“ sind diese Tests nötig.
 
@@ -25,8 +25,10 @@ Build und Core-Tests beweisen die interne Logik, nicht die Bedeutung jedes nativ
 2. Einen Status während eines Tick-Fensters auslaufen lassen. Erwartung: `N/M Ticks` und erste/letzte Restzeit.
 3. Pet/Fairy-Schaden und -Heilung testen. Erwartung: nur bei `OwnerId` zum lokalen Spieler als „gewirkt“.
 4. 5.000 Zeilen erzeugen. Erwartung: bounded Verlauf, wiederverwendete unveränderte Views, flüssiges Scrollen, Queue-Drops weiterhin 0.
-5. In PvP wechseln und wieder verlassen. Erwartung: Header „Im PvP deaktiviert“, keine neuen Combat-Zeilen im PvP und keine verspätete PvP-Zeile nach dem Wechsel zurück.
-6. Plugin entladen und neu laden. Erwartung: keine doppelten Events und keine zurückgebliebenen Hooks.
+5. In Wolves' Den, Crystalline Conflict oder Frontline wechseln. Erwartung: Header „PvP-Erfassung läuft“; direkter eigener/erhaltener Schaden und eigene/erhaltene Heilung erscheinen weiterhin nur für den lokalen Spieler beziehungsweise sicher zugeordnete Begleiter. Ereignisse ausschließlich zwischen anderen Spielern bleiben unsichtbar.
+6. Im PvP Self-Heal, eingehenden DoT/HoT sowie – sofern der Client eine explizite Status-/Source-ID liefert – einen ausgehenden DoT/HoT prüfen. Erwartung: Self-Heal genau einmal; dieselben Bündelungs- und Fail-closed-Regeln wie im PvE; Buff-/Debuff-Kontext vorhanden.
+7. PvP betreten, verlassen und erneut betreten. Erwartung: keine Queue-Drops, keine Duplikate und kein Aussetzen nach dem Zonenwechsel.
+8. Plugin entladen und neu laden. Erwartung: keine doppelten Events und keine zurückgebliebenen Hooks.
 
 ## Abnahmekriterium
 
