@@ -20,9 +20,9 @@
     ],
     "IsHide": false,
     "IsTestingExclusive": true,
-    "DownloadLinkInstall": "https://github.com/kittenhaswares-ui/PersonalCombatLog/releases/download/v0.1.0.0/PersonalCombatLog-0.1.0.0.zip",
-    "DownloadLinkUpdate": "https://github.com/kittenhaswares-ui/PersonalCombatLog/releases/download/v0.1.0.0/PersonalCombatLog-0.1.0.0.zip",
-    "DownloadLinkTesting": "https://github.com/kittenhaswares-ui/PersonalCombatLog/releases/download/v0.1.0.0/PersonalCombatLog-0.1.0.0.zip",
-    "LastUpdate": "1785681197"
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/kittenhaswares-ui/PersonalCombatLog/main/dist/latest.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/kittenhaswares-ui/PersonalCombatLog/main/dist/latest.zip",
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/kittenhaswares-ui/PersonalCombatLog/main/dist/latest.zip",
+    "LastUpdate": "1785685298"
   }
 ]
