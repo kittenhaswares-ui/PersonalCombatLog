@@ -11,7 +11,7 @@ $repository = @(Get-Content -LiteralPath $resolvedRepository -Raw | ConvertFrom-
 if ($repository.Count -ne 1) { throw "Expected exactly one repository entry, found $($repository.Count)." }
 
 $entry = $repository[0]
-$expectedDownloadUrl = 'https://raw.githubusercontent.com/kittenhaswares-ui/PersonalCombatLog/main/dist/latest.zip'
+$expectedDownloadUrl = 'https://raw.githubusercontent.com/kittenhaswares-ui/PersonalCombatLog/refs/heads/main/dist/latest.zip'
 
 if ($entry.InternalName -ne 'PersonalCombatLog.Plugin') { throw 'Unexpected InternalName in repo.json.' }
 if ($entry.AssemblyVersion -ne '0.1.0.0') { throw 'Unexpected AssemblyVersion in repo.json.' }

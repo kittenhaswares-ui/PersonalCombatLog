@@ -1,6 +1,6 @@
 # Personal Combat Log 0.1.0.0
 
-[Dalamud-Repository hinzufügen](https://raw.githubusercontent.com/kittenhaswares-ui/PersonalCombatLog/main/repo.json) · [Aktuelles Release herunterladen](https://github.com/kittenhaswares-ui/PersonalCombatLog/releases/latest)
+[Dalamud-Repository hinzufügen](https://raw.githubusercontent.com/kittenhaswares-ui/PersonalCombatLog/refs/heads/main/repo.json) · [Aktuelles Release herunterladen](https://github.com/kittenhaswares-ui/PersonalCombatLog/releases/latest)
 
 Ein fokussiertes Dalamud-Plugin für genau vier persönliche Kanäle:
 
@@ -37,7 +37,7 @@ Im Fenster lassen sich die vier Kanäle einzeln filtern, Begleiter-Zuordnung und
 2. Unter **Experimental > Custom Plugin Repositories** diese URL hinzufügen:
 
    ```text
-   https://raw.githubusercontent.com/kittenhaswares-ui/PersonalCombatLog/main/repo.json
+   https://raw.githubusercontent.com/kittenhaswares-ui/PersonalCombatLog/refs/heads/main/repo.json
    ```
 
 3. **Testing Plugins** aktivieren, da die aktuelle Version bewusst als Testversion markiert ist.
