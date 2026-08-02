@@ -71,13 +71,10 @@ internal sealed unsafe class CombatLogWindow : Window
     {
         ImGui.TextColored(new Vector4(0.42f, 0.84f, 1f, 1f), "Personal Combat Log");
         ImGui.SameLine();
-        if (capture.PvPBlocked)
+        if (capture.IsRunning)
         {
-            ImGui.TextColored(new Vector4(1f, 0.72f, 0.28f, 1f), "● Im PvP deaktiviert");
-        }
-        else if (capture.IsRunning)
-        {
-            ImGui.TextColored(new Vector4(0.42f, 0.9f, 0.55f, 1f), "● Erfassung läuft");
+            var stateText = capture.IsPvPActive ? "● PvP-Erfassung läuft" : "● Erfassung läuft";
+            ImGui.TextColored(new Vector4(0.42f, 0.9f, 0.55f, 1f), stateText);
         }
         else
         {
@@ -86,7 +83,7 @@ internal sealed unsafe class CombatLogWindow : Window
                 ImGui.SetTooltip(capture.LastError);
         }
 
-        ImGui.TextDisabled("Nur Ereignisse von dir/deinen Begleitern oder gegen dich. Kampfverlauf nur im Speicher; keine Netzwerkübertragung.");
+        ImGui.TextDisabled("PvE & PvP: nur Ereignisse von dir/deinen Begleitern oder gegen dich. Nur im Speicher; keine Netzwerkübertragung.");
     }
 
     private void DrawFiltersAndControls()

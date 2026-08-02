@@ -1,4 +1,4 @@
-# Personal Combat Log 0.1.0.0
+# Personal Combat Log 0.1.1.0
 
 [Dalamud-Repository hinzufügen](https://raw.githubusercontent.com/kittenhaswares-ui/PersonalCombatLog/refs/heads/main/repo.json) · [Aktuelles Release herunterladen](https://github.com/kittenhaswares-ui/PersonalCombatLog/releases/latest)
 
@@ -16,7 +16,7 @@ Sicher persönlich zuordenbare DoT- und HoT-Ticks werden standardmäßig in eine
 - Floating Combat Text ist noch nicht enthalten. Es wird später denselben normalisierten Ereignisstrom verwenden.
 - Kein DPS-Meter, kein Encounter-Ranking, kein Export und keine dauerhafte Speicherung.
 - Keine Netzwerkverbindungen; der Verlauf bleibt nur im Arbeitsspeicher und verschwindet beim Entladen.
-- PvP-Erfassung ist hart deaktiviert.
+- PvE und PvP verwenden exakt dieselben vier persönlichen Filter. Ereignisse zwischen anderen Spielern werden weiterhin verworfen.
 - FFXIV übermittelt viele periodische Ticks nur als Ziel-Gesamtsumme über mehrere Quellen (`StatusId == 0`). Diese Summe lässt sich nicht seriös in „deinen“ Anteil zerlegen. Solche ausgehenden Ticks werden verworfen, nie geschätzt oder aufgeteilt.
 - Ein ausgehender DoT/HoT erscheint deshalb nur, wenn das Tick-Paket selbst eine explizite Status- und Source-ID enthält und die Source nachweislich du oder ein sicher zugeordneter Begleiter ist. Die spätere Statusliste wird niemals benutzt, um eine fehlende Quelle zu erraten.
 - Eingehende Ticks auf dir bleiben als erhaltene Gesamtsumme sichtbar. Bei `StatusId == 0` heißen sie ausdrücklich „Zusammengefasster DoT/HoT-Tick“ und zeigen keine erfundene Einzelquelle.

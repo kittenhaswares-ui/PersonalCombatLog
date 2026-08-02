@@ -54,7 +54,7 @@ try {
     finally { $reader.Dispose() }
 
     if ($manifest.InternalName -ne 'PersonalCombatLog.Plugin') { throw 'Unexpected InternalName in manifest.' }
-    if ($manifest.AssemblyVersion -ne '0.1.0.0') { throw 'Unexpected AssemblyVersion in manifest.' }
+    if ($manifest.AssemblyVersion -ne '0.1.1.0') { throw 'Unexpected AssemblyVersion in manifest.' }
     if ([int]$manifest.DalamudApiLevel -ne 15) { throw 'Unexpected DalamudApiLevel in manifest.' }
 
     $pluginAssemblyEntry = $archive.Entries | Where-Object { $_.FullName -eq 'PersonalCombatLog.Plugin.dll' } | Select-Object -First 1
