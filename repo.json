@@ -3,12 +3,12 @@
     "Author": "kittenhaswares-ui",
     "Name": "Personal Combat Log",
     "Punchline": "Nur dein Schaden und deine Heilung, ohne Tick-Spam.",
-    "Description": "Persoenliches Combat-Log fuer verursachten und erlittenen Schaden sowie gewirkte und erhaltene Heilung. Zeigt aktive Buffs und Debuffs als Ereigniskontext und buendelt DoT- und HoT-Ticks.",
+    "Description": "Persoenliches PvE- und PvP-Combat-Log fuer verursachten und erlittenen Schaden sowie gewirkte und erhaltene Heilung. Zeigt aktive Buffs und Debuffs als Ereigniskontext und buendelt DoT- und HoT-Ticks.",
     "InternalName": "PersonalCombatLog.Plugin",
-    "AssemblyVersion": "0.1.0.0",
-    "TestingAssemblyVersion": "0.1.0.0",
-    "Changelog": "Erste Testversion mit vier persoenlichen Kanaelen, Buff- und Debuff-Kontext sowie gebuendelten DoT- und HoT-Ticks.",
-    "TestingChangelog": "Erste Testversion mit vier persoenlichen Kanaelen, Buff- und Debuff-Kontext sowie gebuendelten DoT- und HoT-Ticks.",
+    "AssemblyVersion": "0.1.1.0",
+    "TestingAssemblyVersion": "0.1.1.0",
+    "Changelog": "Aktiviert dasselbe strikt persoenliche Combat-Log auch im PvP. Keine Gegnerstatistiken, Rankings, Exporte oder Netzwerkuebertragung.",
+    "TestingChangelog": "Aktiviert dasselbe strikt persoenliche Combat-Log auch im PvP. Keine Gegnerstatistiken, Rankings, Exporte oder Netzwerkuebertragung.",
     "RepoUrl": "https://github.com/kittenhaswares-ui/PersonalCombatLog",
     "ApplicableVersion": "any",
     "DalamudApiLevel": 15,
@@ -20,9 +20,9 @@
     ],
     "IsHide": false,
     "IsTestingExclusive": true,
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/kittenhaswares-ui/PersonalCombatLog/refs/heads/main/dist/latest.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/kittenhaswares-ui/PersonalCombatLog/refs/heads/main/dist/latest.zip",
-    "DownloadLinkTesting": "https://raw.githubusercontent.com/kittenhaswares-ui/PersonalCombatLog/refs/heads/main/dist/latest.zip",
-    "LastUpdate": "1785685529"
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/kittenhaswares-ui/PersonalCombatLog/refs/heads/main/dist/PersonalCombatLog-0.1.1.0.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/kittenhaswares-ui/PersonalCombatLog/refs/heads/main/dist/PersonalCombatLog-0.1.1.0.zip",
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/kittenhaswares-ui/PersonalCombatLog/refs/heads/main/dist/PersonalCombatLog-0.1.1.0.zip",
+    "LastUpdate": "1785686736"
   }
 ]
