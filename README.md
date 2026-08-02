@@ -1,6 +1,6 @@
 # Personal Combat Log 0.1.0.0
 
-[Aktuelles Release herunterladen](https://github.com/kittenhaswares-ui/PersonalCombatLog/releases/latest)
+[Dalamud-Repository hinzufügen](https://raw.githubusercontent.com/kittenhaswares-ui/PersonalCombatLog/main/repo.json) · [Aktuelles Release herunterladen](https://github.com/kittenhaswares-ui/PersonalCombatLog/releases/latest)
 
 Ein fokussiertes Dalamud-Plugin für genau vier persönliche Kanäle:
 
@@ -31,7 +31,19 @@ Sicher persönlich zuordenbare DoT- und HoT-Ticks werden standardmäßig in eine
 
 Im Fenster lassen sich die vier Kanäle einzeln filtern, Begleiter-Zuordnung und Status-Erklärungen umschalten sowie das Tick-Fenster von 250 bis 2.000 ms einstellen. „Ansicht anhalten“ friert nur die Anzeige ein; die Erfassung läuft weiter.
 
-## Lokale Installation
+## Installation über das Dalamud-Repository
+
+1. In FFXIV `/xlsettings` öffnen.
+2. Unter **Experimental > Custom Plugin Repositories** diese URL hinzufügen:
+
+   ```text
+   https://raw.githubusercontent.com/kittenhaswares-ui/PersonalCombatLog/main/repo.json
+   ```
+
+3. **Testing Plugins** aktivieren, da die aktuelle Version bewusst als Testversion markiert ist.
+4. Im Plugin Installer nach **Personal Combat Log** suchen und installieren.
+
+## Manuelle lokale Installation
 
 1. Das ZIP aus dem [aktuellen GitHub-Release](https://github.com/kittenhaswares-ui/PersonalCombatLog/releases/latest) herunterladen und in einen festen Ordner entpacken.
 2. In FFXIV `/xlsettings` öffnen.
