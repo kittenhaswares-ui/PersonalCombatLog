@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PersonalCombatLog.Core/PersonalCombatLog.Core.csproj" />
+    <Project Path="src/PersonalCombatLog.Plugin/PersonalCombatLog.Plugin.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PersonalCombatLog.Core.SelfTest/PersonalCombatLog.Core.SelfTest.csproj" />
+  </Folder>
+</Solution>

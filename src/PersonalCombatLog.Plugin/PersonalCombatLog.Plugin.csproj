@@ -1,0 +1,21 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <Version>0.1.0.0</Version>
+    <AssemblyVersion>0.1.0.0</AssemblyVersion>
+    <FileVersion>0.1.0.0</FileVersion>
+    <AssemblyName>PersonalCombatLog.Plugin</AssemblyName>
+    <RootNamespace>PersonalCombatLog.Plugin</RootNamespace>
+    <Authors>kittenhaswares-ui</Authors>
+    <Description>A focused personal FFXIV combat log with status context and aggregated DoT/HoT ticks.</Description>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PersonalCombatLog.Core\PersonalCombatLog.Core.csproj" />
+    <Content Include="PersonalCombatLog.Plugin.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+</Project>
